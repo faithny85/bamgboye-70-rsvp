@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Celebrating 70 glorious years of Mr & Mrs Bamgboye — Baba Alas & Mama Yem. Kindly RSVP." />
+    <meta property="og:title" content="Bamgboye 70 — A Celebration of Grace" />
+    <meta property="og:description" content="Join us in celebrating 70 glorious years of Baba Alas & Mama Yem." />
+    <title>Bamgboye 70 — A Celebration of Grace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<div class="app">
+    <div class="container">
+
+        <!-- STEP 0: INVITATION -->
+        <section class="invitation-card step" id="step-invitation">
+            <div class="from-message" id="from-msg" style="display: none;"></div>
+            <div class="ornament">&#10038; &#10038; &#10038;</div>
+            <div class="you-are-invited">You Are Invited</div>
+            <div class="celebrating">To Celebrate</div>
+            <h1 class="honoree-names">Mr &amp; Mrs Bamgboye</h1>
+            <div class="aka">&mdash; aka Baba Alas &amp; Mama Yem &mdash;</div>
+            <div class="seventy">70</div>
+            <div class="years-tag">Glorious Years</div>
+            <p class="tagline">A lifetime of grace, love and family. Join us as we honour seventy beautiful years.</p>
+            <div class="event-details">
+                <p><strong>Date:</strong> <span id="event-date">To Be Announced</span></p>
+                <p><strong>Venue:</strong> <span id="event-venue">To Be Announced</span></p>
+                <p><strong>Dress Code:</strong> <span id="event-dress">Elegant Formal</span></p>
+            </div>
+            <button class="btn btn-primary rsvp-cta" onclick="goToStep('details')">RSVP Now</button>
+            <div class="share-section">
+                <h3>Share This Invitation</h3>
+                <div class="share-buttons" data-share-source="invitation">
+                    <button class="share-btn" data-share="whatsapp">WhatsApp</button>
+                    <button class="share-btn" data-share="email">Email</button>
+                    <button class="share-btn" data-share="copy">Copy Link</button>
+                    <button class="share-btn" data-share="native">Share&hellip;</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 1: DETAILS -->
+        <section class="form-card step hidden" id="step-details">
+            <div class="step-indicator">
+                <div class="step-dot active"></div>
+                <div class="step-dot"></div>
+                <div class="step-dot"></div>
+            </div>
+            <h2>Reservation Details</h2>
+            <p class="subtitle">Kindly share your details so we can plan accordingly</p>
+
+            <div class="field" id="f-firstName">
+                <label>First Name <span class="required">*</span></label>
+                <input type="text" id="firstName" autocomplete="given-name" placeholder="Your first name" />
+                <div class="field-error">First name is required</div>
+            </div>
+            <div class="field">
+                <label>Last Name</label>
+                <input type="text" id="lastName" autocomplete="family-name" placeholder="Your last name" />
+            </div>
+            <div class="field" id="f-email">
+                <label>Email <span class="required">*</span></label>
+                <input type="email" id="email" autocomplete="email" placeholder="you@example.com" />
+                <div class="field-error">A valid email address is required</div>
+            </div>
+            <div class="field">
+                <label>Mobile Number</label>
+                <input type="tel" id="mobile" autocomplete="tel" placeholder="+234 800 000 0000" />
+            </div>
+
+            <div class="privacy-notice">
+                <strong>Your privacy matters.</strong> The details you provide are safe with us &mdash; they will only be used to plan for this celebration and for related communication. We will never share or sell your information.
+            </div>
+
+            <div class="btn-row">
+                <button class="btn btn-ghost" onclick="goToStep('invitation')">&larr; Back</button>
+                <button class="btn btn-primary" onclick="submitDetails()">Continue &rarr;</button>
+            </div>
+        </section>
+
+        <!-- STEP 2: GUESTS -->
+        <section class="form-card step hidden" id="step-guests">
+            <div class="step-indicator">
+                <div class="step-dot completed"></div>
+                <div class="step-dot active"></div>
+                <div class="step-dot"></div>
+            </div>
+            <h2>Additional Guests</h2>
+            <p class="subtitle">Will anyone else be joining you? Add them below, or continue to skip.</p>
+
+            <div id="guests-container"></div>
+            <div class="empty-guests" id="empty-guests">No additional guests added yet.</div>
+
+            <button class="add-guest-btn" onclick="addGuest()">+ Add a Guest</button>
+
+            <div class="privacy-notice">
+                For guests aged <strong>16 and above</strong> we collect Full Name, Email and Mobile Number. For guests <strong>under 15</strong>, only a Full Name is needed.
+            </div>
+
+            <div class="btn-row">
+                <button class="btn btn-ghost" onclick="goToStep('details')">&larr; Back</button>
+                <button class="btn btn-primary" onclick="goToReview()">Continue &rarr;</button>
+            </div>
+        </section>
+
+        <!-- STEP 3: REVIEW -->
+        <section class="form-card step hidden" id="step-review">
+            <div class="step-indicator">
+                <div class="step-dot completed"></div>
+                <div class="step-dot completed"></div>
+                <div class="step-dot active"></div>
+            </div>
+            <h2>Confirm Your RSVP</h2>
+            <p class="subtitle">Please review your details before submitting</p>
+
+            <div id="review-content"></div>
+
+            <div class="btn-row">
+                <button class="btn btn-ghost" onclick="goToStep('guests')">&larr; Back</button>
+                <button class="btn btn-primary" id="submit-btn" onclick="submitRSVP()">Submit RSVP</button>
+            </div>
+        </section>
+
+        <!-- STEP 4: SUCCESS -->
+        <section class="success-card step hidden" id="step-success">
+            <div class="check">&#10003;</div>
+            <h2>You&rsquo;re Coming!</h2>
+            <p>Thank you, <span id="success-name">friend</span>.</p>
+            <p>Your RSVP has been received with joy. We look forward to celebrating with you.</p>
+            <div class="share-section">
+                <h3>Invite Others To Celebrate</h3>
+                <div class="share-buttons" data-share-source="success">
+                    <button class="share-btn" data-share="whatsapp">WhatsApp</button>
+                    <button class="share-btn" data-share="email">Email</button>
+                    <button class="share-btn" data-share="copy">Copy Link</button>
+                    <button class="share-btn" data-share="native">Share&hellip;</button>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="app-footer">
+        <div>With love for Baba Alas &amp; Mama Yem &#10038; 70 Glorious Years</div>
+        <div style="margin-top: 10px;">
+            <a href="/">Invitation</a>
+            <span class="divider">|</span>
+            <a href="/admin">Admin</a>
+        </div>
+    </footer>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

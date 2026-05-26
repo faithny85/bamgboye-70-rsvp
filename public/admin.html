@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin · Bamgboye 70 RSVPs</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Cormorant+Garamond:ital,wght@1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<div class="admin-page">
+
+    <!-- LOGIN -->
+    <div id="login-view">
+        <div class="login-card">
+            <h1>Admin Sign In</h1>
+            <p class="intro">Enter the admin password to view RSVPs.</p>
+            <div class="field">
+                <label>Password</label>
+                <input type="password" id="admin-password" autocomplete="current-password" />
+            </div>
+            <button class="btn btn-primary" onclick="login()" style="width: 100%;">Sign In</button>
+            <div id="login-error" style="color: var(--danger); margin-top: 14px; font-size: 13px; display: none;">
+                Invalid password
+            </div>
+            <div style="margin-top: 20px;">
+                <a href="/" style="color: var(--cream-dim); font-size: 12px; text-decoration: none; letter-spacing: 2px; text-transform: uppercase;">&larr; Back to Invitation</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="dashboard-view" class="hidden">
+        <h1>Bamgboye 70 &mdash; RSVP Dashboard</h1>
+
+        <div class="admin-stats">
+            <div class="stat"><div class="number" id="stat-rsvps">0</div><div class="label">Confirmed RSVPs</div></div>
+            <div class="stat"><div class="number" id="stat-guests">0</div><div class="label">Additional Guests</div></div>
+            <div class="stat"><div class="number" id="stat-total">0</div><div class="label">Total Attendees</div></div>
+        </div>
+
+        <div class="admin-actions">
+            <button class="btn btn-primary" onclick="downloadXlsx()">Download Excel (.xlsx)</button>
+            <button class="btn btn-secondary" onclick="loadRsvps()">Refresh</button>
+            <button class="btn btn-ghost" onclick="logout()">Logout</button>
+        </div>
+
+        <div class="admin-table-wrap">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Mobile</th>
+                        <th>Invited By</th>
+                        <th>Guests</th>
+                        <th>IP Address</th>
+                        <th>Submitted</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="rsvp-tbody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<footer class="app-footer">
+    <div>
+        <a href="/">&larr; Invitation</a>
+        <span class="divider">|</span>
+        <a href="/admin">Admin</a>
+    </div>
+</footer>
+
+<script src="/admin.js"></script>
+</body>
+</html>
